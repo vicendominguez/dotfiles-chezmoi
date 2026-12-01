@@ -14,6 +14,11 @@ PublishPort=42618:42618
 # Persistent state + mounted config (config is read-write so onboarding/pairing can persist)
 Volume=/storage/zeroclaw/data:/zeroclaw-data:Z
 
+# Sitios estaticos publicados por el agente; nginx los sirve desde el host.
+# El binario de publicacion va montado read-only.
+Volume=/storage/webapps:/webapps:Z
+Volume=/storage/zeroclaw/publish-bin:/publish-bin:Z,ro
+
 # Resolve host services (bifrost :8080, stoker-mcp :5505) from inside the container
 AddHost=host.containers.internal:{{ .host_lan_ip }}
 
